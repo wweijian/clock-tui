@@ -1,0 +1,30 @@
+Screen {
+	align: center middle;
+	padding: 10;
+}
+
+Horizontal {
+	width: 1fr;
+	height: 1fr;
+	align: center middle;
+}
+
+#middle, #right {
+	width: 5fr;
+	border: solid white;
+}
+
+#left {
+	width: 4fr;
+	border: solid white;
+}
+
+.numeric {
+	text-align: left;
+	height: auto;
+}
+
+TimeDisplay {
+	height: auto;
+	overflow: hidden;
+}
