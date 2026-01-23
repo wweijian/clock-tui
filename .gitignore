@@ -1,5 +1,8 @@
-__pycache__
 .claude
 .vscode
-venv
 pseudo.md
+*.egg-info/
+dist/
+build/
+__pycache__/
+venv/

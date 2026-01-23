@@ -1,31 +1,28 @@
 import time
+from importlib.resources import files
 
 from textual.app import App, ComposeResult
 from textual.reactive import reactive
 from textual.widgets import Footer, Header, Static, Placeholder
 from textual.containers import Horizontal
-from timeDisplay import TimeDisplay
+
+from .time_display import TimeDisplay
 
 
 class Clock(App):
 	current_time = reactive(time.localtime())
 
-	CSS_PATH = "styles.tcss"
+	CSS_PATH = files(__package__).joinpath("styles.tcss")
 	BINDINGS = []
 
 	def compose(self) -> ComposeResult:
 		yield Horizontal(
-			Placeholder("Left", id="left"),
-			Placeholder("Middle", id="middle"),
-			Placeholder("Right", id="right"),
+			TimeDisplay("h", classes="dots"),
+			TimeDisplay("m", classes="dots"),
+			TimeDisplay("s", classes="dots"),
 		)
-		yield TimeDisplay("s")
-		yield TimeDisplay("m")
-		yield TimeDisplay("h")
-		yield TimeDisplay("f")
-		yield TimeDisplay("d")
-		yield Placeholder("HH:MM:SS", classes="numeric")
-		yield Placeholder("DD:MM:YY", classes="numeric")
+		yield TimeDisplay("f", classes="numeric")
+		yield TimeDisplay("d", classes="numeric")
 
 	def on_mount(self) -> None:
 		self.set_interval(1, self.update_time)
@@ -37,6 +34,3 @@ class Clock(App):
 
 	def update_time(self) -> None:
 		self.current_time = time.localtime()
-
-# yield Header()
-# yield Footer()

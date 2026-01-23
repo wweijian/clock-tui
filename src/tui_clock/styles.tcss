@@ -1,0 +1,26 @@
+Screen {
+	align: center middle;
+	padding: 10;
+	overflow: hidden;
+}
+
+Horizontal {
+	width: 100%;
+	height: auto;
+	align: center middle;
+}
+
+TimeDisplay {
+	width: auto;
+	height: auto;
+}
+
+.dots {
+	padding: 1;
+}
+
+.numeric {
+	text-align: center;
+	width: 100%;
+	height: auto;
+}
